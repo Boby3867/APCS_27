@@ -54,9 +54,61 @@ class starter {
                 6. Once all inputs are taken in 
                     - Tell the user if they lost or won
                     - If they lost, print out the correct series of colors and end the game
-                    - If they won, start a new round with one more word (start back at step 1)
+                    - If they won, start a new round with one more word (start back at step 1) 
             */
+            int round = 1;
+            while(true) {
+                // Generate words for the current round
+                String[] words = new String[round];
+                for(int i = 0; i < round; i++) {
+                    words[i] = getColorWord();
+                }
 
+                System.out.println("\n--- ROUND " + round + " ---");
+                System.out.println("Memorize the following sequence:");
+                for(int i = 0; i < words.length; i++) {
+                    Colors.println(words[i]);
+                    try {
+                        Thread.sleep(1000);
+                    } catch(InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                System.out.println("Memorize the phrase! Countdown:");
+                delay(5);
+
+                // Clear screen
+                for(int i = 0; i < 20; i++) {
+                    System.out.println();
+                }
+
+                // Prompt user for input
+                String[] userInputs = new String[round];
+                System.out.println("Type in each color one at a time:");
+                for(int i = 0; i < round; i++) {
+                    System.out.print("Color " + (i + 1) + ": ");
+                    userInputs[i] = sc.nextLine();
+                }
+
+                // Check answers
+                boolean lost = false;
+                for(int i = 0; i < round; i++) {
+                    if(!userInputs[i].equalsIgnoreCase(words[i])) {
+                        lost = true;
+                    }
+                }
+
+                if(lost) {
+                    System.out.println("\nYOU LOST!");
+                    System.out.print("The correct series was: ");
+                    printArray(words);
+                    break;
+                } else {
+                    System.out.println("Correct! Advancing to the next round.");
+                    round++;
+                }
+            }
 
         }
         else if(diff == 2){
@@ -68,7 +120,68 @@ class starter {
                     The user must type in the colors in the correct order by either text or text color
                     Both the text words and the text colors should be stored to be checked later
             */
+           int round = 1;
+            while(true) {
+                String[] words = new String[round];
+                String[] textColors = new String[round];
+                int[] askType = new int[round]; // 0 = ask for word, 1 = ask for text color
 
+                for(int i = 0; i < round; i++) {
+                    words[i] = getColorWord();
+                    textColors[i] = getColorWord();
+                    askType[i] = (int)(Math.random() * 2);
+                }
+
+                System.out.println("\n--- ROUND " + round + " ---");
+                System.out.println("Memorize the words and their text colors:");
+                for(int i = 0; i < round; i++) {
+                    // Using Colors.println with text color string matching your Colors class
+                    Colors.println(words[i], "BRIGHT_" + textColors[i]);
+                    try {
+                        Thread.sleep(1000);
+                    } catch(InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                System.out.println("Memorize the phrase! Countdown:");
+                delay(5);
+
+                for(int i = 0; i < 20; i++) {
+                    System.out.println();
+                }
+
+                String[] userInputs = new String[round];
+                System.out.println("Type in the requested attributes one at a time:");
+                for(int i = 0; i < round; i++) {
+                    if(askType[i] == 0) {
+                        System.out.print("Item " + (i + 1) + " - Enter the WORD: ");
+                    } else {
+                        System.out.print("Item " + (i + 1) + " - Enter the TEXT COLOR: ");
+                    }
+                    userInputs[i] = sc.nextLine();
+                }
+
+                boolean lost = false;
+                for(int i = 0; i < round; i++) {
+                    String expected = (askType[i] == 0) ? words[i] : textColors[i];
+                    if(!userInputs[i].equalsIgnoreCase(expected)) {
+                        lost = true;
+                    }
+                }
+
+                if(lost) {
+                    System.out.println("\nYOU LOST!");
+                    System.out.println("Correct Words:");
+                    printArray(words);
+                    System.out.println("Correct Text Colors:");
+                    printArray(textColors);
+                    break;
+                } else {
+                    System.out.println("Correct! Advancing to the next round.");
+                    round++;
+                }
+            }
 
         }
         else if(diff == 3){
@@ -80,9 +193,84 @@ class starter {
                     The user must type in the colors in the correct order
                     All of the text words, the text colors and the background colors should be stored to be checked later
             */
-        
+        int round = 1;
+            while(true) {
+                String[] words = new String[round];
+                String[] textColors = new String[round];
+                String[] bgColors = new String[round];
+                int[] askType = new int[round]; // 0 = word, 1 = text color, 2 = background color
 
+                for(int i = 0; i < round; i++) {
+                    words[i] = getColorWord();
+                    textColors[i] = getColorWord();
+                    bgColors[i] = getColorWord();
+                    askType[i] = (int)(Math.random() * 3);
+                }
+
+                System.out.println("\n--- ROUND " + round + " ---");
+                System.out.println("Memorize the words, text colors, and background colors:");
+                for(int i = 0; i < round; i++) {
+                    // Using Colors.println with text color and background color strings matching your Colors class
+                    Colors.println(words[i], "BRIGHT_" + textColors[i], "BG_" + bgColors[i]);
+                    try {
+                        Thread.sleep(1000);
+                    } catch(InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                System.out.println("Memorize the phrase! Countdown:");
+                delay(5);
+
+                for(int i = 0; i < 20; i++) {
+                    System.out.println();
+                }
+
+                String[] userInputs = new String[round];
+                System.out.println("Type in the requested attributes one at a time:");
+                for(int i = 0; i < round; i++) {
+                    if(askType[i] == 0) {
+                        System.out.print("Item " + (i + 1) + " - Enter the WORD: ");
+                    } else if(askType[i] == 1) {
+                        System.out.print("Item " + (i + 1) + " - Enter the TEXT COLOR: ");
+                    } else {
+                        System.out.print("Item " + (i + 1) + " - Enter the BACKGROUND COLOR: ");
+                    }
+                    userInputs[i] = sc.nextLine();
+                }
+
+                boolean lost = false;
+                for(int i = 0; i < round; i++) {
+                    String expected = "";
+                    if(askType[i] == 0) {
+                        expected = words[i];
+                    } else if(askType[i] == 1) {
+                        expected = textColors[i];
+                    } else {
+                        expected = bgColors[i];
+                    }
+
+                    if(!userInputs[i].equalsIgnoreCase(expected)) {
+                        lost = true;
+                    }
+                }
+
+                if(lost) {
+                    System.out.println("\nYOU LOST!");
+                    System.out.println("Correct Words:");
+                    printArray(words);
+                    System.out.println("Correct Text Colors:");
+                    printArray(textColors);
+                    System.out.println("Correct Background Colors:");
+                    printArray(bgColors);
+                    break;
+                } else {
+                    System.out.println("Correct! Advancing to the next round.");
+                    round++;
+                }
+            }
         }
+
         else {
             System.out.println("Wrong number, try again.");
         }
