@@ -12,7 +12,7 @@ class starter {
 	public static void main(String args[]) {
 	int [] arr = new int[1001];
 	int len = arr.length - 1;
-	for(int i = 0; i < 1000; i++){
+	for(int i = 0; i < len; i++){
 		arr[i] = (int)(Math.random() * 100)+1;
 		System.out.println(arr[i]);
 	}
