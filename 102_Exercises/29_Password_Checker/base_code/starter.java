@@ -1,6 +1,7 @@
 import java.util.*;
 import java.io.*;
 
+
 class starter {
 	public static void main(String args[]) throws Exception {
 		//Creating File instance to reference text file in Java
@@ -13,7 +14,7 @@ class starter {
 	 	// Count number of lines in text file.
 		int count = 0; 
         while(numLines.hasNextLine()){		//Checks if there's a nextLine, breaks if none found.
-			numLines.nextLine();
+            numLines.nextLine();
             count++;
         }  
 		
@@ -29,7 +30,39 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
-		
+        int a = 0;
+        int b = 0;
+        int c = 0;
+        int d = 0;
+        int pool = 0;
+        while(true){
+            if(passwords[pool].length() <= 8 && checkSymbols(passwords[pool])){
+                c++;
+            }
+            else if(checkSymbols(passwords[pool])){
+                b++;
+            }
+            else if(passwords[pool].length() <= 8){
+                a++;
+            }
+            else{
+                d++;
+            }
+            pool++;
+            if(pool > passwords.length - 1){
+                break;
+            }
+        }
+        System.out.println("There are " + a + " passwords of strength 1 with 8 or more characters.");
+        System.out.println("There are " + b + " passwords of strength 2 with a special symbol.");
+        System.out.println("There are " + c + " passwords of strength 3 with both strength 1 and 2.");
+        System.out.println("There are " + d + " passwords with no strength.");       
 	}
+    public static boolean checkSymbols(String line){
+    String [] arr = new String[]{"!", "@", "#", "$", "%", "^", "&", "*"};
+    for(int i = 0; i < arr.length; i++){
+        if(line.indexOf(arr[i]) != -1) return false;
+    }
+    return true;
+    }
 }
